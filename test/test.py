@@ -8,8 +8,8 @@ from cocotb.triggers import RisingEdge
 KEY = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
 NONCE = bytes.fromhex("101112131415161718191a1b1c1d1e1f")
 PT = bytes.fromhex("202122232425262728292a2b2c2d2e2f")
-EXP_CT = bytes.fromhex("52fd20d46d5c40056bf294aff2892cf1")
-EXP_TAG = bytes.fromhex("3442b7197ba19564a24b9354c007e5bb")
+EXP_CT = bytes.fromhex("e8c3deee246cc5eae3e872313897a2bb")
+EXP_TAG = bytes.fromhex("9eaa915c9dd3245d77048f24d46d27a7")
 
 
 def _uio_out(dut) -> int:

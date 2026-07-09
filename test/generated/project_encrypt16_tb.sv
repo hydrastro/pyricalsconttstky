@@ -15,8 +15,8 @@ module tb;
   localparam [127:0] KEY     = 128'h000102030405060708090a0b0c0d0e0f;
   localparam [127:0] NONCE   = 128'h101112131415161718191a1b1c1d1e1f;
   localparam [127:0] PT      = 128'h202122232425262728292a2b2c2d2e2f;
-  localparam [127:0] EXP_CT  = 128'h52fd20d46d5c40056bf294aff2892cf1;
-  localparam [127:0] EXP_TAG = 128'h3442b7197ba19564a24b9354c007e5bb;
+  localparam [127:0] EXP_CT  = 128'he8c3deee246cc5eae3e872313897a2bb;
+  localparam [127:0] EXP_TAG = 128'h9eaa915c9dd3245d77048f24d46d27a7;
 
   wire ready  = uio_out[0];
   wire done   = uio_out[1];

@@ -1,45 +1,33 @@
-# Makefile
-# See https://docs.cocotb.org/en/stable/quickstart.html for more info
+# SPDX-License-Identifier: Apache-2.0
 
-# defaults
 SIM ?= icarus
-FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
-SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
 
-ifneq ($(GATES),yes)
+PWD := $(shell pwd)
+REPO_ROOT := $(abspath $(PWD)/..)
 
-# RTL simulation:
-SIM_BUILD				= sim_build/rtl
-VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+TOPLEVEL = tt_um_hydrastro_pyrilascon
+MODULE = test
 
-else
+VERILOG_SOURCES = \
+	$(REPO_ROOT)/src/project.v \
+	$(REPO_ROOT)/src/ascon/tt_ascon_sbox5.sv \
+	$(REPO_ROOT)/src/ascon/tt_ascon_perm.sv \
+	$(REPO_ROOT)/src/ascon/tt_ascon_pad.sv \
+	$(REPO_ROOT)/src/ascon/tt_ascon_core.sv
 
-# Gate level simulation:
-SIM_BUILD				= sim_build/gl
-COMPILE_ARGS    += -DGL_TEST
-COMPILE_ARGS    += -DFUNCTIONAL
-COMPILE_ARGS    += -DUSE_POWER_PINS
-COMPILE_ARGS    += -DSIM
-COMPILE_ARGS    += -DUNIT_DELAY=\#1
-VERILOG_SOURCES += $(PDK_ROOT)/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v
-VERILOG_SOURCES += $(PDK_ROOT)/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+COMPILE_ARGS += -Wall -g2012
 
-# this gets copied in by the GDS action workflow
-VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+COCOTB_RESULTS_FILE ?= $(PWD)/results.xml
+export COCOTB_RESULTS_FILE
 
-endif
+.PHONY: results.xml
+results.xml: sim
+	@test -f results.xml || { \
+	  echo '<?xml version="1.0" encoding="UTF-8"?>' > results.xml; \
+	  echo '<testsuite name="fallback" tests="1" failures="1" errors="0" skipped="0">' >> results.xml; \
+	  echo '<testcase classname="ci" name="missing-cocotb-results"><failure message="cocotb did not create results.xml"/></testcase>' >> results.xml; \
+	  echo '</testsuite>' >> results.xml; \
+	}
 
-# Allow sharing configuration between design and testbench via `include`:
-COMPILE_ARGS 		+= -I$(SRC_DIR)
-
-# Include the testbench sources:
-VERILOG_SOURCES += $(PWD)/tb.v
-TOPLEVEL = tb
-
-# List test modules to run, separated by commas and without the .py suffix:
-COCOTB_TEST_MODULES = test
-
-# include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim

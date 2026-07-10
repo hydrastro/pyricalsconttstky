@@ -44,13 +44,12 @@ module tt_ascon_core (
   //   CMD_PT         = 4, send 16 bytes plaintext
   //   CMD_FINAL      = 6, starts AEAD computation
   //   CMD_READ       = 7, read 32 output bytes: CT[0..15], TAG[0..15]
+  // Command opcodes used by this core. (0x0 = NOP/no-strobe; 0x3 AD and 0x5 CT
+  // are reserved for the full-coverage extension and intentionally omitted here.)
   localparam [3:0]
-    CMD_NOP        = 4'h0,
     CMD_LOAD_KEY   = 4'h1,
     CMD_LOAD_NONCE = 4'h2,
-    CMD_AD         = 4'h3,
     CMD_PT         = 4'h4,
-    CMD_CT         = 4'h5,
     CMD_FINAL      = 4'h6,
     CMD_READ       = 4'h7,
     CMD_RESET      = 4'hf;

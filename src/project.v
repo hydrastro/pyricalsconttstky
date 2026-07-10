@@ -49,6 +49,9 @@ module tt_um_hydrastro_pyrilascon (
   assign uio_out = {4'b0000, busy, tag_ok, done, ready};
   assign uio_oe  = 8'h0f;
 
+  // uio_in[3:0] are unused (command is carried in uio_in[7:4]).
+  wire _unused = &{1'b0, uio_in[3:0]};
+
 endmodule
 
 `default_nettype wire

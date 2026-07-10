@@ -19,6 +19,7 @@ module tt_ascon_perm (
   output wire         busy_o,
   output reg          done_o
 );
+  /* verilator lint_off WIDTHEXPAND */
 
   localparam [2:0]
     P_IDLE   = 3'd0,
@@ -165,6 +166,7 @@ module tt_ascon_perm (
     end
   end
 
+  /* verilator lint_on WIDTHEXPAND */
 endmodule
 
 `default_nettype wire
